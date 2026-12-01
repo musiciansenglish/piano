@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피아노 레슨 영어 100일 녹음 미션</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3fafa;--card:#fff;--ink:#13292b;--sub:#56696b;--teal:#a4e1e6;--deep:#1f7a7e;--mint:#5fb8a6;--pink:#e0457b;--line:#d7e8e9;--warn:#fff1f5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans KR',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+.wide{max-width:1080px}
+.bar{background:var(--teal);padding:12px 16px}
+.bar>div{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.brand{font-weight:900;letter-spacing:.08em;font-size:13px;color:#16494c}
+.bar .who{margin-left:auto;font-size:14px;font-weight:500}
+.link{color:var(--deep);text-decoration:underline;font-size:14px;padding:6px 2px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+h1{font-size:30px;line-height:1.15;margin:0;font-weight:900;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 10px;font-weight:700}
+.sub{color:var(--sub);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;background:var(--deep);color:#fff;font-weight:700}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.pink{background:var(--pink)}
+.btn.ghost{background:#fff;color:var(--deep);border:1.5px solid var(--deep)}
+.btn.small{min-height:38px;padding:0 14px;font-size:14px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.cell:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input[type=text],input[type=password],input[type=date],textarea{width:100%;border:1.5px solid #9cc7ca;border-radius:10px;padding:12px 14px;background:#fff;font-size:16px}
+.err{color:#b3154a;background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:14px}
+.ok,.err{white-space:pre-wrap}
+.ok{color:#14605a;background:#e6f6f2;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:14px}
+/* 로그인 */
+.login{max-width:420px;margin:0 auto;padding:48px 16px}
+.login .hero{background:var(--teal);border-radius:16px;padding:28px 22px;margin-bottom:18px}
+.login .hero b{display:block;font-size:13px;letter-spacing:.1em;color:#16494c}
+.login h1{font-size:34px;margin-top:10px}
+.login h1 span{color:var(--pink)}
+.login .form{display:grid;gap:12px}
+/* 홈 */
+.hero2{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.daynum{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.daynum small{font-size:20px;color:var(--sub);font-weight:700}
+.prog{height:12px;border-radius:99px;background:#e3f1f2;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--mint);border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:#eef8f8;border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat span{font-size:13px;color:var(--sub)}
+.today{border-color:var(--deep);border-width:2px}
+.today .tag{display:inline-block;background:var(--pink);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px}
+.today .tag.done{background:var(--mint)}
+.today h2{font-size:22px;margin:8px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.cell{aspect-ratio:1;border-radius:7px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;background:#e9eff0;color:#8fa1a3;border:1.5px solid transparent;text-decoration:none}
+.cell.done{background:var(--mint);color:#fff}
+.cell.late{background:#9ad3c7;color:#0f4a43}
+.cell.miss{background:#fff;border-color:var(--pink);color:var(--pink)}
+.cell.now{background:#fff;border-color:var(--ink);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.cell.now.done{background:var(--mint);color:#fff}
+button.cell:disabled{cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1.5px solid transparent}
+/* 미션 */
+.kws{display:flex;flex-wrap:wrap;gap:6px}
+.kw{border:1.5px solid var(--teal);border-radius:6px;padding:4px 9px;font-size:14px;background:#fff}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.sent{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.sent:first-child{border-top:0}
+.sent .n{width:24px;height:24px;border-radius:50%;background:var(--mint);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.sent .en{font-size:17px;font-weight:500;line-height:1.45}
+.sent .ko{font-size:14px;color:var(--sub);margin-top:2px}
+.hideko .ko{display:none}
+.vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eef8f8;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}.vrow select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid #9cc7ca;border-radius:8px;background:#fff;max-width:100%}.vrow label{font-weight:700}
+.acts{display:flex;flex-direction:column;gap:6px}
+.pbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pink)}
+.pbtn.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.pr{margin-top:8px;background:#f6fbfb;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.pr .w{display:inline-block;margin:0 2px 2px 0;padding:1px 5px;border-radius:5px}
+.pr .ok{background:#e6f6f2;color:#14605a}
+.pr .no{background:var(--warn);color:#b3154a;text-decoration:underline;cursor:pointer}
+.say{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--deep)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:0;list-style:none;font-size:13px}
+.steps li{background:#eef8f8;border-radius:8px;padding:8px 10px}
+.steps b{display:block;color:var(--deep)}
+.rec{text-align:center}
+.recbtn{width:92px;height:92px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-direction:column;font-size:14px;box-shadow:0 0 0 8px #fbdfe8}
+.recbtn.on{background:#13292b;box-shadow:0 0 0 8px #d5dedf;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #e7eced}}
+@media(prefers-reduced-motion:reduce){.recbtn.on{animation:none}}
+.timer{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;margin:10px 0 0}
+audio{width:100%;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.donebox{background:#e6f6f2;border-radius:12px;padding:18px;text-align:center}
+.donebox b{font-size:22px;display:block}
+/* 관리자 */
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.sum .stat b{font-size:30px}
+.sum .hot{background:var(--warn)}.sum .hot b{color:var(--pink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+.tab{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:500}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--sub);font-weight:500}
+td.num{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.pill.g{background:#e6f6f2;color:#14605a}.pill.y{background:#fff6dd;color:#7a5a00}.pill.r{background:var(--warn);color:#b3154a}.pill.n{background:#eceff0;color:#56696b}
+.mini{width:110px;height:8px;border-radius:99px;background:#e3f1f2;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}
+.mini i{display:block;height:100%;background:var(--mint)}
+.detail td{background:#f7fcfc;white-space:normal}
+.detail .grid{max-width:520px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tools input{width:170px}
+[hidden]{display:none!important}
+@media(max-width:600px){h1{font-size:26px}.daynum{font-size:52px}.hero2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.cell{font-size:10px;border-radius:5px}.grid{gap:3px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API_URL='https://script.google.com/macros/s/AKfycbyaBnqHb29Ceop7nAJw6y3ogoFPYLp0L7KA-n22XAv_Ep4T3i4ib0AtUtQGO69AvbHv/exec';
+const inGas=!!(window.google&&google.script&&google.script.run);
+const callApi=(fn,a)=>fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a})}).then(r=>r.json(),()=>{throw new Error('연결이 잘 안 돼요. 인터넷을 확인하고 다시 해 주세요.')}).then(j=>{if(!j||!j.ok)throw new Error((j&&j.error)||'오류가 났어요. 잠시 뒤 다시 해 주세요.');return j.result});
+const call=(fn,...a)=>!inGas?callApi(fn,a):new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(new Error((e&&e.message||'오류가 났어요. 잠시 뒤 다시 해 주세요.').replace(/^Error:\s*/,''))))[fn](...a));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const app=$('#app');
+let me=null,pw='',admin=null,filter='all',openId='';
+let clips={},player=null;
+let rec={state:'idle',blob:null,url:'',t0:0,timer:0,mr:null,stream:null,chunks:[]};
+
+/* ---------- 발음 목소리 ---------- */
+const canSay='speechSynthesis' in window;
+const REGION={'en-us':'미국','en-gb':'영국','en-au':'호주','en-ca':'캐나다','en-in':'인도','en-ie':'아일랜드','en-za':'남아공','en-nz':'뉴질랜드'};
+const vlang=v=>String(v.lang||'').replace('_','-').toLowerCase();
+const vscore=v=>(vlang(v)==='en-us'?100:0)+(/natural|neural|premium|enhanced|siri/i.test(v.name)?50:0)+(/google us english/i.test(v.name)?40:0)+(/samantha|ava|allison|evan|nathan|zoe|aria|jenny|guy|michelle|joanna|matthew/i.test(v.name)?30:0)+(/compact|eloquence|novelty|whisper|bells|bad news|good news|organ|zarvox|trinoids|albert|bahh|boing|bubbles|cellos|jester|superstar|wobble|fred|junior|kathy|ralph/i.test(v.name)?-80:0);
+function enVoices(){if(!canSay)return[];let v=[];try{v=speechSynthesis.getVoices()}catch(e){}return v.filter(x=>/^en([-_]|$)/i.test(x.lang)).sort((a,b)=>vscore(b)-vscore(a)||a.name.localeCompare(b.name))}
+function curVoice(){const v=enVoices();if(!v.length)return null;const want=store.get('voice');return v.find(x=>x.name===want)||v[0]}
+function say(text){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=curVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=+(store.get('rate')||.9);speechSynthesis.speak(u)}catch(e){}}
+function fillVoices(){const sel=$('#vs');if(!sel)return;const v=enVoices(),cur=curVoice();$('#vrow').hidden=!v.length;sel.innerHTML='';v.forEach(x=>{const o=document.createElement('option');o.value=x.name;o.textContent=(REGION[vlang(x)]||'영어')+' · '+x.name.replace(/^Microsoft\s+|\s+Online \(Natural\).*$|\s+-\s+English.*$/g,'');if(cur&&x.name===cur.name)o.selected=true;sel.appendChild(o)})}
+if(canSay){try{speechSynthesis.addEventListener('voiceschanged',fillVoices)}catch(e){}}
+
+const bar=(right)=>`<div class="bar"><div><span class="brand">MUSICIANS' ENGLISH · PIANO</span>${right||''}</div></div>`;
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+
+/* ---------- 발음 연습 (빼려면 PRACTICE=false) ---------- */
+const PRACTICE=true;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const canPrac=PRACTICE&&!!SR&&!inGas;
+let recog=null;
+const words=t=>t.toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+function matchWords(target,heard){
+  const a=words(target),b=words(heard),n=a.length,m=b.length,L=[];
+  for(let i=0;i<=n;i++)L.push(new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ok=new Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return ok;
+}
+function practice(i,text,btn){
+  const box=$('#pr'+i);if(!box)return;
+  if(recog){try{recog.abort()}catch(e){}recog=null}
+  try{player&&player.pause();speechSynthesis.cancel()}catch(e){}
+  box.hidden=false;
+  if(rec.state==='on'){box.textContent='녹음 중에는 연습을 할 수 없어요. 녹음을 끝낸 뒤 눌러 주세요.';return}
+  const r=new SR();recog=r;r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;let done=false;
+  btn.classList.add('on');box.textContent='듣고 있어요. 문장을 읽어 주세요…';
+  const end=()=>{btn.classList.remove('on');if(recog===r)recog=null};
+  r.onresult=e=>{done=true;const alts=Array.from(e.results[0]).map(a=>a.transcript);
+    let best=alts[0],bestOk=matchWords(text,alts[0]);
+    alts.slice(1).forEach(t=>{const k=matchWords(text,t);if(k.filter(Boolean).length>bestOk.filter(Boolean).length){best=t;bestOk=k}});
+    let wi=0;const total=words(text).length,hit=bestOk.filter(Boolean).length;
+    const html=text.split(/\s+/).map(tok=>{const nw=words(tok);if(!nw.length)return esc(tok);const good=nw.every((_,k)=>bestOk[wi+k]);wi+=nw.length;return good?`<span class="w ok">${esc(tok)}</span>`:`<span class="w no" role="button" tabindex="0" data-w="${esc(tok.replace(/[^A-Za-z0-9' -]/g,''))}">${esc(tok)}</span>`}).join(' ');
+    box.innerHTML=`<div><b>${hit} / ${total} 단어</b>가 또렷하게 들렸어요.${hit===total?' 아주 좋아요!':' 빨간 단어를 누르면 그 단어를 들려줘요. 듣고 한 번 더 말해 보세요.'}</div><div style="margin-top:6px">${html}</div><div class="sub" style="margin-top:6px">들린 문장: ${esc(best)}</div>`;
+    box.querySelectorAll('.no').forEach(w=>w.onclick=()=>say(w.dataset.w));
+  };
+  r.onerror=e=>{done=true;box.textContent=(e.error==='not-allowed'||e.error==='service-not-allowed')?'마이크나 음성 인식이 꺼져 있어요. 브라우저에서 마이크를 허용해 주세요.':e.error==='no-speech'?'소리가 들리지 않았어요. 버튼을 누르고 바로 읽어 주세요.':'이번에는 알아듣지 못했어요. 다시 눌러 주세요.';end()};
+  r.onend=()=>{if(!done)box.textContent='소리가 들리지 않았어요. 버튼을 누르고 바로 읽어 주세요.';end()};
+  try{r.start()}catch(e){box.textContent='이 브라우저에서는 연습 기능을 쓸 수 없어요.';end()}
+}
+
+/* ---------- 로그인 ---------- */
+function viewLogin(msg){
+  stopRec();
+  app.innerHTML=`<div class="login"><div class="hero"><b>MUSICIANS' ENGLISH · PIANO</b><h1>피아노 레슨 영어<br><span>100일 녹음 미션</span></h1><p class="sub" style="color:#16494c;margin:10px 0 0">매일 한 장씩 소리 내어 읽고, 녹음해서 올려요.</p></div>
+  <div id="f" class="form"><label for="uid" style="font-weight:700">내 아이디</label><input id="uid" type="text" autocomplete="username" autocapitalize="none" placeholder="신청할 때 받은 아이디" value="${esc(store.get('pmid')||'')}">
+  <button type="button" class="btn" id="go">시작하기</button><div id="m">${msg?`<div class="err">${esc(msg)}</div>`:''}</div></div>
+  <p style="text-align:center;margin-top:28px"><button class="link" id="adm">관리자</button></p></div>`;
+  const go=async()=>{const id=$('#uid').value.trim();if(!id||$('#go').disabled)return;$('#go').disabled=true;$('#go').textContent='들어가는 중…';
+    try{me=await call('login',id);store.set('pmid',me.id);viewHome()}catch(x){viewLogin(x.message)}};
+  $('#go').onclick=go;$('#uid').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+  $('#adm').onclick=()=>viewAdminLogin();
+}
+
+/* ---------- 참가자 홈 ---------- */
+function cellClass(st,d){const x=st.done[d];let c='cell';if(x)c+=x.late?' done late':' done';else if(d<st.today)c+=' miss';if(d===st.today)c+=' now';return c}
+function viewHome(){
+  stopRec();const st=me,pct=Math.round(st.count/st.total*100);
+  const finished=st.count>=st.total;
+  let today='';
+  if(st.today<1)today=`<div class="card"><h2>아직 시작 전이에요</h2><p class="sub">시작일: ${esc(st.start)}</p></div>`;
+  else if(finished)today=`<div class="card today"><span class="tag done">완주</span><h2>100일을 모두 마쳤어요. 정말 수고했어요!</h2></div>`;
+  else if(st.over&&st.todayDone)today=`<div class="card today"><span class="tag done">Day 100 완료</span><h2>남은 ${st.total-st.count}일을 채우면 완주예요</h2><p class="sub">아래 달력에서 분홍색 날을 눌러 주세요.</p></div>`;
+  else today=`<div class="card today"><span class="tag ${st.todayDone?'done':''}">${st.todayDone?'오늘 미션 완료':'오늘의 미션'}</span><h2 id="tt">Day ${st.today}</h2>
+    <button class="btn ${st.todayDone?'ghost':'pink'}" id="start">${st.todayDone?'오늘 문장 다시 보기':'오늘 미션 시작하기'}</button>
+    ${st.missed&&st.catchUp?`<p class="sub" style="margin:12px 0 0">아직 안 한 날이 ${st.missed}일 있어요. 아래 달력에서 분홍색 날을 누르면 지금 할 수 있어요.</p>`:''}</div>`;
+  let cells='';for(let d=1;d<=st.total;d++){const open=d<=st.today&&(st.catchUp||d===st.today||st.done[d]);cells+=`<button class="${cellClass(st,d)}" data-d="${d}" ${open?'':'disabled'} aria-label="Day ${d}">${d}</button>`}
+  app.innerHTML=bar(`<span class="who">${esc(st.name||st.id)}님</span><button class="link" id="out">나가기</button>`)+`<div class="wrap">
+  <div class="card"><div class="hero2"><div class="daynum">Day ${Math.max(st.today,0)}<small> / ${st.total}</small></div>
+  <div><div class="sub">전체 진도 ${pct}%</div><div class="prog"><i style="width:${pct}%"></i></div></div></div>
+  <div class="stats"><div class="stat"><b>${st.count}일</b><span>완료</span></div><div class="stat"><b>${st.streak}일</b><span>연속</span></div><div class="stat"><b>${st.total-st.count}일</b><span>남음</span></div></div></div>
+  ${today}
+  <div class="card"><h2>나의 100일</h2><div class="grid">${cells}</div>
+  <div class="legend"><span><i style="background:var(--mint)"></i>완료</span><span><i style="background:#9ad3c7"></i>늦게 완료</span><span><i style="border-color:var(--pink)"></i>안 한 날</span><span><i style="border-color:var(--ink)"></i>오늘</span></div></div></div>`;
+  $('#out').onclick=()=>{me=null;viewLogin()};
+  const s=$('#start');if(s)s.onclick=()=>viewDay(st.today);
+  app.querySelectorAll('.grid .cell').forEach(b=>b.onclick=()=>viewDay(+b.dataset.d));
+}
+
+/* ---------- 하루 미션 ---------- */
+async function viewDay(day){
+  stopRec();rec={state:'idle',blob:null,url:'',t0:0,timer:0,mr:null,stream:null,chunks:[]};
+  app.innerHTML=bar(`<span class="who">Day ${day}</span>`)+`<div class="wrap"><p class="sub" style="margin-top:24px">문장을 불러오는 중…</p></div>`;
+  let c;try{c=await call('getDay',me.id,day)}catch(x){viewHome();return}
+  const showKo=store.get('ko')!=='0';
+  app.innerHTML=bar(`<button class="link who" id="back">← 홈으로</button>`)+`<div class="wrap">
+  <div class="card" style="background:var(--teal);border-color:var(--teal)"><div class="sub" style="color:#16494c;font-weight:700">Day ${day} / ${me.total}</div><h1 style="margin-top:4px">${esc(c.title)}</h1></div>
+  ${c.kw.length?`<div class="card"><h2>Key words</h2><div class="kws">${c.kw.map(k=>`<span class="kw">${esc(k)}</span>`).join('')}</div></div>`:''}
+  <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><h2 style="margin:0">Key sentences</h2><button class="btn ghost small" id="tko" style="margin-left:auto">${showKo?'해석 숨기기':'해석 보기'}</button></div>
+  <div id="vrow" class="vrow" hidden><label for="vs" id="vslab">발음 목소리</label><select id="vs"></select><label for="sp">속도</label><select id="sp"><option value="0.7">느리게</option><option value="0.9">보통</option><option value="1">빠르게</option></select><button class="btn ghost small" id="vt">들어 보기</button></div>
+  <div id="sents" class="${showKo?'':'hideko'}">${c.s.map((s,i)=>`<div class="sent"><div class="n">${i+1}</div><div><div class="en">${esc(s[0])}</div><div class="ko">${esc(s[1])}</div><div class="pr" id="pr${i}" hidden></div></div><div class="acts">${canPrac?`<button class="pbtn" data-p="${i}" aria-label="${i+1}번 문장 말해 보기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg></button>`:''}<button class="say" data-i="${i}" aria-label="${i+1}번 문장 듣기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div></div>`).join('')}</div>${canPrac?`<p class="sub" style="margin:10px 0 0">분홍 마이크를 누르고 문장을 읽으면, 또렷하게 들린 단어와 아닌 단어를 알려 줘요.</p>`:''}</div>
+  <div class="card" id="recbox"></div></div>`;
+  $('#back').onclick=()=>viewHome();
+  $('#tko').onclick=()=>{const h=$('#sents').classList.toggle('hideko');store.set('ko',h?'0':'1');$('#tko').textContent=h?'해석 보기':'해석 숨기기'};
+  const hasA=i=>!!(c.audio&&c.audio[i]);const allA=c.s.every((s,i)=>hasA(i));
+  const play=async(i,b)=>{if(!hasA(i)){say(c.s[i][0]);return}const k=day+'_'+c.idx[i];try{if(!clips[k]){b.disabled=true;clips[k]='data:audio/mpeg;base64,'+await call('getAudio',me.id,day,c.idx[i]);b.disabled=false}
+    if(player){player.pause()}try{speechSynthesis.cancel()}catch(e){}player=new Audio(clips[k]);player.playbackRate=({'0.7':.8,'0.9':1,'1':1.15})[store.get('rate')||'0.9']||1;await player.play()}catch(e){b.disabled=false;say(c.s[i][0])}};
+  app.querySelectorAll('.say').forEach(b=>{if(!canSay&&!hasA(+b.dataset.i)){b.hidden=true;return}b.onclick=()=>play(+b.dataset.i,b)});
+  if(allA){$('#vrow').hidden=false;$('#vs').hidden=true;$('#vslab').hidden=true}
+  if(!allA)fillVoices();$('#sp').value=store.get('rate')||'0.9';
+  $('#vs').onchange=()=>{store.set('voice',$('#vs').value);say('Hello! This is how I sound.')};
+  $('#sp').onchange=()=>{store.set('rate',$('#sp').value)};
+  $('#vt').onclick=()=>play(0,$('#vt'));
+  if(canPrac)app.querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>practice(+b.dataset.p,c.s[+b.dataset.p][0],b));
+  drawRec(day);
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function stopRec(){try{clearInterval(rec.timer);if(rec.mr&&rec.mr.state!=='inactive')rec.mr.stop();if(rec.stream)rec.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}try{player&&player.pause()}catch(e){}}
+function drawRec(day,msg){
+  const box=$('#recbox');if(!box)return;const done=me.done[day];
+  const steps=`<ol class="steps"><li><b>1. 읽기</b>문장을 소리 내어 읽어요</li><li><b>2. 녹음</b>처음부터 끝까지 한 번에</li><li><b>3. 올리기</b>들어 보고 올려요</li></ol>`;
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const pick=`<label class="btn ghost small" for="file">녹음 파일 선택</label><input id="file" type="file" accept="audio/*,video/mp4,video/quicktime,.m4a,.mp3,.wav,.aac,.ogg,.webm,.mov" hidden><input id="cap" type="file" accept="audio/*" capture hidden><input id="vcap" type="file" accept="video/*" capture="user" hidden>${ios&&inGas?`<label class="btn ghost small" for="vcap">카메라로 녹화해서 올리기</label>`:''}`;
+  const how=ios?`<p class="sub" style="margin:12px 0 0">아이폰은 <b>음성 메모</b> 앱에서 녹음한 뒤 공유 → "파일에 저장"을 누르고, 여기서 "녹음 파일 선택"으로 올려요.</p>`:`<p class="sub" style="margin:12px 0 0">버튼을 누르면 휴대폰 녹음 기능이 열려요. 열리지 않으면 녹음 앱으로 녹음한 뒤 "녹음 파일 선택"으로 올려요.</p>`;
+  let h='';
+  if(rec.state==='idle'){
+    h=(done?`<div class="donebox"><b>Day ${day} 완료</b><span class="sub">${esc(done.date)} 제출${done.late?' · 늦게 완료':''}</span>${safeUrl(done.url)?`<div class="row"><a class="btn ghost small" href="${esc(safeUrl(done.url))}" target="_blank" rel="noopener">내 녹음 듣기</a></div>`:''}</div><p class="sub" style="text-align:center;margin:14px 0 8px">다시 녹음해서 올리면 새 녹음으로 바뀌어요.</p>`:`<h2>녹음해서 올리기</h2>${steps}`)
+     +`<div class="rec">${inGas?`<label class="recbtn" for="${ios?'file':'cap'}" id="rb" style="cursor:pointer">${ios?'파일<br>선택':'녹음<br>하기'}</label>`:`<button type="button" class="recbtn" id="rb">녹음<br>시작</button>`}<div class="row">${pick}</div>${inGas?how:''}</div>`;
+  }else if(rec.state==='on'){
+    h=`<h2>녹음 중</h2><div class="rec"><button class="recbtn on" id="rb">녹음<br>끝내기</button><div class="timer" id="tm">00:00</div></div>`;
+  }else if(rec.state==='got'){
+    h=`<h2>들어 보고 올리기</h2><audio controls src="${rec.url}"></audio><div class="row"><button class="btn ghost" id="again">다시 녹음</button><button class="btn pink" id="up">이 녹음 올리기</button></div>`;
+  }else if(rec.state==='up'){
+    h=`<h2>올리는 중…</h2><p class="sub">화면을 닫지 말고 잠시만 기다려 주세요.</p><div class="prog"><i style="width:70%"></i></div>`;
+  }
+  box.innerHTML=h+(msg?`<div class="err">${esc(msg)}</div>`:'');
+  ['#file','#cap','#vcap'].forEach(q=>{const f=$(q);if(f)f.onchange=()=>{const x=f.files[0];if(!x)return;if(x.size>30*1024*1024){drawRec(day,'파일이 너무 커요. 30MB 이하로 짧게 녹음해 주세요.');return}rec.blob=x;rec.url=URL.createObjectURL(x);rec.state='got';drawRec(day)}});
+  const rb=$('#rb');
+  if(rb&&rec.state==='idle'&&!inGas)rb.onclick=async()=>{
+    if(!navigator.mediaDevices||!window.MediaRecorder){drawRec(day,'이 브라우저에서는 바로 녹음이 안 돼요. 휴대폰 녹음 앱으로 녹음한 뒤 "녹음 파일 선택"으로 올려 주세요.');return}
+    try{rec.stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){drawRec(day,'마이크를 쓸 수 없어요. 브라우저에서 마이크를 허용하거나, 휴대폰 녹음 앱으로 녹음한 뒤 "녹음 파일 선택"으로 올려 주세요.');return}
+    const types=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'];const mt=types.find(t=>MediaRecorder.isTypeSupported(t));
+    rec.chunks=[];rec.mr=new MediaRecorder(rec.stream,mt?{mimeType:mt}:undefined);
+    rec.mr.ondataavailable=e=>{if(e.data&&e.data.size)rec.chunks.push(e.data)};
+    rec.mr.onstop=()=>{clearInterval(rec.timer);rec.stream.getTracks().forEach(t=>t.stop());if(rec.state!=='on')return;rec.blob=new Blob(rec.chunks,{type:rec.mr.mimeType||mt||'audio/webm'});rec.url=URL.createObjectURL(rec.blob);rec.state='got';drawRec(day)};
+    rec.mr.start();rec.state='on';rec.t0=Date.now();drawRec(day);
+    rec.timer=setInterval(()=>{const s=Math.floor((Date.now()-rec.t0)/1000);const t=$('#tm');if(t)t.textContent=fmt(s);if(s>=600&&rec.mr.state!=='inactive')rec.mr.stop()},500);
+  };
+  if(rb&&rec.state==='on')rb.onclick=()=>{if(rec.mr.state!=='inactive')rec.mr.stop()};
+  const ag=$('#again');if(ag)ag.onclick=()=>{rec.state='idle';rec.blob=null;drawRec(day)};
+  const up=$('#up');if(up)up.onclick=async()=>{
+    const blob=rec.blob;rec.state='up';drawRec(day);
+    try{
+      const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(new Error('파일을 읽지 못했어요.'));r.readAsDataURL(blob)});
+      const mime=(blob.type||'audio/webm').split(';')[0];
+      const fromName=blob.name&&/\.([a-z0-9]{2,5})$/i.exec(blob.name);
+      const ext=fromName?fromName[1].toLowerCase():({'audio/webm':'webm','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/mpeg':'mp3','audio/wav':'wav','audio/ogg':'ogg','audio/aac':'aac','video/mp4':'mp4'}[mime]||'webm');
+      me=await call('submit',me.id,day,b64,mime,ext);
+      rec.state='idle';rec.blob=null;drawRec(day);
+      const box2=$('#recbox');if(box2)box2.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" id="home2">홈으로</button></div>`);
+      const h2=$('#home2');if(h2)h2.onclick=()=>viewHome();
+    }catch(x){rec.state='got';drawRec(day,x.message+' 다시 눌러 주세요.')}
+  };
+}
+
+/* ---------- 관리자 ---------- */
+function viewAdminLogin(msg){
+  app.innerHTML=`<div class="login"><div class="hero"><b>MUSICIANS' ENGLISH</b><h1>관리자</h1></div><div id="f" class="form"><label for="pw" style="font-weight:700">관리자 비밀번호</label><input id="pw" type="password" autocomplete="current-password"><button type="button" class="btn" id="go">들어가기</button>${msg?`<div class="err">${esc(msg)}</div>`:''}</div><p style="text-align:center;margin-top:28px"><button class="link" id="bk">참가자 화면으로</button></p></div>`;
+  $('#bk').onclick=()=>viewLogin();
+  const go=async()=>{if($('#go').disabled)return;pw=$('#pw').value;$('#go').disabled=true;$('#go').textContent='불러오는 중…';try{admin=await call('adminData',pw);viewAdmin()}catch(x){viewAdminLogin(x.message)}};
+  $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+}
+function nudge(p){
+  const n=(p.name||p.id)+' 선생님',link=inGas?API_URL:location.origin+location.pathname;
+  return p.idle>=3?`${n}, 안녕하세요! 피아노 100일 녹음 미션을 ${p.idle}일째 쉬고 계세요. 오늘 Day ${p.today} 3문장만 가볍게 다시 시작해 봐요. 밀린 날은 나중에 채울 수 있어요. 응원할게요!\n${link}`:`${n}, 오늘 Day ${p.today} 미션이 아직 남아 있어요. 3문장만 읽고 녹음해 주세요. 응원할게요!\n${link}`;
+}
+function status(p){
+  if(!p.start)return['n','시작 전',5];
+  if(p.today<1)return['n','시작 예정',5];
+  if(p.count>=p.total)return['g','완주',0];
+  if(p.todayDone)return['g','오늘 완료',1];
+  if(p.idle>=3)return['r',p.idle+'일째 미제출',4];
+  if(p.over)return['y','기간 종료 · '+(p.total-p.count)+'일 남음',3];
+  return['y','오늘 아직',2];
+}
+function viewAdmin(msg,isErr){
+  const L=admin.list.map(p=>Object.assign({},p,{st:status(p)}));
+  const active=L.filter(p=>p.start&&p.today>=1&&p.count<p.total);
+  const n={all:L.length,todo:active.filter(p=>!p.todayDone).length,cold:active.filter(p=>!p.todayDone&&p.idle>=3).length,none:L.filter(p=>!p.start||p.today<1).length,done:active.filter(p=>p.todayDone).length};
+  const pass={all:()=>true,todo:p=>p.start&&p.today>=1&&p.count<p.total&&!p.todayDone,cold:p=>p.start&&p.today>=1&&p.count<p.total&&!p.todayDone&&p.idle>=3,none:p=>!p.start||p.today<1}[filter];
+  const rows=L.filter(pass).sort((a,b)=>b.st[2]-a.st[2]||b.idle-a.idle||a.id.localeCompare(b.id));
+  const tab=(k,t)=>`<button class="tab" data-f="${k}" aria-pressed="${filter===k}">${t} ${n[k]}</button>`;
+  const body=rows.map(p=>{
+    const pct=Math.round(p.count/p.total*100);
+    let r=`<tr><td><b>${esc(p.id)}</b>${p.name?` <span class="sub">${esc(p.name)}</span>`:''}</td><td><span class="pill ${p.st[0]}">${esc(p.st[1])}</span></td><td class="num">${p.start?'Day '+Math.max(p.today,0):'-'}</td><td class="num"><span class="mini"><i style="width:${pct}%"></i></span>${p.count}/${p.total}</td><td class="num">${p.missed}일</td><td class="num">${esc(p.last||'-')}</td><td class="num">${esc(p.start||'-')}</td><td>${p.start&&p.today>=1&&p.count<p.total&&!p.todayDone?`<button class="btn ghost small" data-msg="${esc(p.id)}">메시지</button> `:''}<button class="btn ghost small" data-open="${esc(p.id)}">${openId===p.id?'닫기':'자세히'}</button></td></tr>`;
+    if(openId===p.id){
+      let cells='';for(let d=1;d<=p.total;d++){const x=p.done[d],u=x&&safeUrl(x.url);cells+=u?`<a class="${cellClass(p,d)}" href="${esc(u)}" target="_blank" rel="noopener" title="Day ${d} · ${esc(x.date)}">${d}</a>`:`<span class="${cellClass(p,d)}">${d}</span>`}
+      r+=`<tr class="detail"><td colspan="8"><div class="grid">${cells}</div><p class="sub" style="margin:8px 0 0">초록색 날을 누르면 그날 녹음이 열려요. 분홍 테두리는 안 한 날이에요.</p>
+      <div class="tools"><label class="sub" for="sd">시작일</label><input id="sd" type="date" value="${esc(p.start)}"><button class="btn ghost small" id="sdsave">시작일 바꾸기</button><button class="btn ghost small" id="rm" style="margin-left:auto;color:#b3154a;border-color:#b3154a">참가자 삭제</button></div><div id="rmc"></div></td></tr>`;
+    }
+    return r}).join('');
+  app.innerHTML=bar(`<span class="who">관리자 · ${esc(admin.date)}</span><button class="link" id="out">나가기</button>`)+`<div class="wrap wide">
+  <div class="sum"><div class="stat"><b>${n.all}명</b><span>전체 참가자</span></div><div class="stat"><b>${n.done}명</b><span>오늘 완료</span></div><div class="stat"><b>${n.todo}명</b><span>오늘 아직</span></div><div class="stat hot"><b>${n.cold}명</b><span>3일 이상 미제출</span></div></div>
+  ${msg?`<div class="${isErr?'err':'ok'}">${esc(msg)}</div>`:''}
+  <div class="tabs">${tab('all','전체')}${tab('todo','오늘 안 한 사람')}${tab('cold','3일 이상 미제출')}${tab('none','시작 전')}<button class="btn ghost small" id="rf" style="margin-left:auto">새로 고침</button></div>
+  <div class="scroll"><table><thead><tr><th>아이디</th><th>상태</th><th>현재</th><th>완료</th><th>안 한 날</th><th>마지막 제출</th><th>시작일</th><th></th></tr></thead><tbody>${body||`<tr><td colspan="8" class="sub" style="white-space:normal;padding:24px 8px">${L.length?'여기에 해당하는 사람이 없어요.':'아직 참가자가 없어요. 아래에서 아이디를 등록해 주세요.'}</td></tr>`}</tbody></table></div>
+  <div class="card"><h2>참가자 등록</h2><p class="sub" style="margin:0 0 8px">한 줄에 한 명씩 "아이디, 이름"으로 적어요. 참가자가 처음 접속한 날이 Day 1이 돼요.</p><textarea id="add" rows="4" placeholder="minji01, 김민지&#10;piano_sora, 이소라"></textarea><div class="row" style="justify-content:flex-start"><button class="btn" id="addb">등록하기</button>${safeUrl(admin.sheetUrl)?`<a class="btn ghost" href="${esc(admin.sheetUrl)}" target="_blank" rel="noopener">구글 시트 열기</a>`:''}${safeUrl(admin.folderUrl)?`<a class="btn ghost" href="${esc(admin.folderUrl)}" target="_blank" rel="noopener">녹음 폴더 열기</a>`:''}</div></div></div>`;
+  const run=async(fn,okMsg,...a)=>{try{admin=await call(fn,pw,...a);viewAdmin(typeof okMsg==='function'?okMsg(admin):okMsg)}catch(x){viewAdmin(x.message,true)}};
+  $('#out').onclick=()=>{pw='';admin=null;viewLogin()};
+  $('#rf').onclick=()=>run('adminData','');
+  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.f;viewAdmin()});
+  app.querySelectorAll('[data-msg]').forEach(b=>b.onclick=async()=>{const p=admin.list.find(x=>x.id===b.dataset.msg);if(!p)return;const t=nudge(p);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}viewAdmin((ok?'아래 문구를 복사했어요. 카카오톡에 붙여 넣어 보내세요.':'아래 문구를 길게 눌러 복사해 주세요.')+'\n\n'+t)});
+  app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{openId=openId===b.dataset.open?'':b.dataset.open;viewAdmin()});
+  $('#addb').onclick=()=>{const t=$('#add').value;if(!t.trim())return;$('#addb').disabled=true;run('adminAdd',r=>r.added?r.added+'명을 등록했어요.':'새로 등록된 사람이 없어요. 이미 있는 아이디예요.',t)};
+  const sv=$('#sdsave');if(sv)sv.onclick=()=>run('adminSetStart','시작일을 바꿨어요.',openId,$('#sd').value);
+  const rm=$('#rm');if(rm)rm.onclick=()=>{$('#rmc').innerHTML=`<div class="err">${esc(openId)} 참가자를 목록에서 지울까요? 제출기록과 녹음 파일은 남아요. <button class="btn small pink" id="rmy" style="margin-left:8px">지우기</button> <button class="btn small ghost" id="rmn">취소</button></div>`;$('#rmy').onclick=()=>{const id=openId;openId='';run('adminRemove','참가자를 지웠어요.',id)};$('#rmn').onclick=()=>{$('#rmc').innerHTML=''}};
+}
+viewLogin();
+}
+</script>
+</body>
+</html>
